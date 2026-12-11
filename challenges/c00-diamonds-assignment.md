@@ -98,7 +98,15 @@ document your observations.
 ``` r
 ## TASK: Plot `price` vs `carat` below
 ## Your code here!
-ggplot(data=diamonds) + geom_point(mapping=aes(x=price,y=carat,colour="pink"))
+diamonds %>%
+  ggplot(
+    mapping=aes(
+      x=carat,
+      y=price,
+      colour="pink"
+    )
+  ) +
+  geom_point()
 ```
 
 ![](c00-diamonds-assignment_files/figure-gfm/q1-task-1.png)<!-- -->
@@ -115,7 +123,15 @@ ggplot(data=diamonds) + geom_point(mapping=aes(x=price,y=carat,colour="pink"))
 ``` r
 ## TASK: Plot `price`, `carat`, and `cut` below
 ## Your code here!
-ggplot(data=diamonds) + geom_smooth(mapping=aes(x=carat,y=price,colour=cut))
+diamonds %>%
+  ggplot(
+    mapping=aes(
+      x=carat,
+      y=price,
+      colour=cut
+    )
+  )+
+  geom_smooth()
 ```
 
     ## `geom_smooth()` using method = 'gam' and formula = 'y ~ s(x, bs = "cs")'
