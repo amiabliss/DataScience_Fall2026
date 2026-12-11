@@ -367,7 +367,7 @@ df_data %>%
     teen years, then downward after about 30 years old. There seems to
     be a spike after about 90 again.
 - How does `arrest_rate` tend to vary with `subject_sex`?
-  - Men have significantly higher arrest rates.
+  - Men have higher arrest rates.
 - How does `arrest_rate` tend to vary with `subject_race`?
   - The arrest rate is highest for those of the hispanic race, followed
     by black , other, white, then asian/pacific islander.
@@ -476,17 +476,17 @@ fit_q7 %>% tidy()
     0.38.
 - What could explain this difference in probabilities of arrest across
   race? List **multiple** possibilities.
-  - Differences in arrests across races
+  - Differences in stops across races
+  - Contraband found
+  - Search Performed
   - Discrimination
   - Demographics where traffic stops happen
   - Location/county policies
-  - Sex
 - Look at the set of variables in the dataset; do any of the columns
   relate to a potential explanation you listed?
-  - Yes! subject_sex relates to sex, location and county_name could also
-    be used. I think somewhat tangentially could also see policing
-    practices based on search/contraband/frisk rates agianst race and
-    reason for stop.
+  - Yes! location and county_name could be used. I think somewhat
+    tangentially could also see policing practices based on
+    search/contraband/frisk rates against race and reason for stop.
 
 One way we can explain differential arrest rates is to include some
 measure indicating the presence of an arrestable offense. We’ll do this
@@ -579,7 +579,7 @@ fit_q8 %>% tidy()
   a traffic top.
 - The reference group is asian/pacific islanders
 - All races (minus unknown) have a higher chance of being searched, with
-  hispanic havign the highest, then other, then black, then white.
+  hispanic having the highest, then other, then black, then white.
 - Being female means there is a lower chance of being arrested.
 - Age also has a decreasing effect.
 
