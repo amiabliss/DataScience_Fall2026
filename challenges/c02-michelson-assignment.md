@@ -147,7 +147,16 @@ df_q1 <-
     n = n(),
     MeanVelocity = round(mean(Velocity))
   )
+df_q1 %>%
+  arrange(desc(Distinctness)) %>%
+  knitr::kable()
 ```
+
+| Distinctness |   n | MeanVelocity |
+|:-------------|----:|-------------:|
+| 3            |  46 |       299862 |
+| 2            |  39 |       299858 |
+| 1            |  15 |       299808 |
 
 **Observations**: - Write your observations here!
 
@@ -230,27 +239,21 @@ human judgment.\[2\]
 ``` r
 ## TODO: Compare Michelson's estimate and error against the true value
 ## Your code here!
-df_michelson %>%
-tibble(
-  error = LIGHTSPEED_MICHELSON - LIGHTSPEED_VACUUM,
-  uncertainty = LIGHTSPEED_PM
-)
+## Create variables
+# Assign the variables
+michelson_error <- LIGHTSPEED_MICHELSON - LIGHTSPEED_VACUUM
+michelson_uncertainty <- LIGHTSPEED_PM
+# Print both variables
+michelson_error
 ```
 
-    ## # A tibble: 100 × 6
-    ##    Date                Distinctness  Temp Velocity error uncertainty
-    ##    <dttm>              <fct>        <dbl>    <dbl> <dbl>       <dbl>
-    ##  1 1879-06-05 00:00:00 3               76   299850  152.          51
-    ##  2 1879-06-07 00:00:00 2               72   299740  152.          51
-    ##  3 1879-06-07 00:00:00 2               72   299900  152.          51
-    ##  4 1879-06-07 00:00:00 2               72   300070  152.          51
-    ##  5 1879-06-07 00:00:00 2               72   299930  152.          51
-    ##  6 1879-06-07 00:00:00 2               72   299850  152.          51
-    ##  7 1879-06-09 00:00:00 3               83   299950  152.          51
-    ##  8 1879-06-09 00:00:00 3               83   299980  152.          51
-    ##  9 1879-06-09 00:00:00 3               83   299980  152.          51
-    ## 10 1879-06-09 00:00:00 3               83   299880  152.          51
-    ## # ℹ 90 more rows
+    ## [1] 151.542
+
+``` r
+michelson_uncertainty
+```
+
+    ## [1] 51
 
 **Observations**:
 
@@ -406,6 +409,9 @@ df_q2 %>%
   there was an improvement in the process. Distinctness 2 (fair) seems
   to have a downward trend of its uppermost velocity vacuum
   measurements.
+- No patterns explain the difference between Michelson’s estimate and
+  Lightspeed_Vacuum. There are small difference but none count for an
+  error on that scale.
 
 ## Bibliography
 

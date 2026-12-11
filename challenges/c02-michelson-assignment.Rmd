@@ -35,7 +35,7 @@ define how you will be graded, both on an individual and team basis.
 <!-- ------------------------- -->
 
 | Category | Needs Improvement | Satisfactory |
-|----|----|----|
+|------------------------|------------------------|------------------------|
 | Effort | Some task **q**'s left unattempted | All task **q**'s attempted |
 | Observed | Did not document observations, or observations incorrect | Documented correct observations based on analysis |
 | Supported | Some observations not clearly supported by analysis | All observations clearly supported by analysis (table, graph, etc.) |
@@ -118,7 +118,9 @@ df_q1 <-
     n = n(),
     MeanVelocity = round(mean(Velocity))
   )
-
+df_q1 %>%
+  arrange(desc(Distinctness)) %>%
+  knitr::kable()
 ```
 
 **Observations**: - Write your observations here!
@@ -187,11 +189,13 @@ human judgment.[2]
 ```{r q3-task}
 ## TODO: Compare Michelson's estimate and error against the true value
 ## Your code here!
-df_michelson %>%
-tibble(
-  error = LIGHTSPEED_MICHELSON - LIGHTSPEED_VACUUM,
-  uncertainty = LIGHTSPEED_PM
-)
+## Create variables
+# Assign the variables
+michelson_error <- LIGHTSPEED_MICHELSON - LIGHTSPEED_VACUUM
+michelson_uncertainty <- LIGHTSPEED_PM
+# Print both variables
+michelson_error
+michelson_uncertainty
 
 ```
 
@@ -336,6 +340,9 @@ df_q2 %>%
   there was an improvement in the process. Distinctness 2 (fair) seems
   to have a downward trend of its uppermost velocity vacuum
   measurements.
+- No patterns explain the difference between Michelson's estimate and
+  Lightspeed_Vacuum. There are small difference but none count for an
+  error on that scale.
 
 ## Bibliography
 
