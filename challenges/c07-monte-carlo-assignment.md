@@ -76,6 +76,7 @@ library(tidyverse)
 
 ``` r
 library(rsample)
+set.seed(101)
 ```
 
 *Background*: In 2014, some crazy Quebecois physicists estimated $\pi$
@@ -197,10 +198,11 @@ square $x \in [0, 1]$ and $y \in [0, 1]$.
 ``` r
 ## TASK: Choose a sample size and generate samples
 n <- 1300 # Choose a sample size
-df_q1 <- data.frame(
-  x = runif(n, min = 0, max = 1),
-  y = runif(n, min = 0, max = 1)
-) # Generate the data
+df_q1 <- 
+  data.frame(
+    x = runif(n, min = 0, max = 1),
+    y = runif(n, min = 0, max = 1)
+  ) # Generate the data
 ```
 
 Use the following to check that you’ve used the correct variable names.
@@ -250,9 +252,11 @@ Answer the questions below.
 
 ``` r
 ## TASK: Finish implementing this function
-stat <- function(x, y) {4*(x^2 + y^2 <= 1)
-  # TODO: Finish implementing this function
+stat <- function(x, y) {
+  ind =(x^2 + y^2) <= 1
+  4*ind
 }
+  # TODO: Finish implementing this function
 ```
 
 Implement your own assert statements. They should pass using your
@@ -312,13 +316,13 @@ Using your data in `df_q1`, estimate $\pi$.
 ## TASK: Estimate pi using your data from q1
 df_q3 <- 
   df_q1 %>% # TODO: Estimate pi as the column `pi_est`
-  mutate(stat = (x^2 + y^2 <= 1)) %>%
-  summarize(pi_est = 4 * mean(stat))
+  mutate(stat = stat(x,y)) %>%
+  summarize(pi_est = mean(stat))
 df_q3
 ```
 
     ##     pi_est
-    ## 1 3.113846
+    ## 1 3.144615
 
 Use the following to check that you’ve used the correct variable names.
 (NB. This does not check correctness.)
@@ -369,7 +373,7 @@ estimate. Answer the questions below.
 ## TASK: Finish the code below
 df_q4 <- 
   df_q1 %>% 
-  mutate(stat = (x^2 + y^2 <= 1)) %>%
+  mutate(stat = stat(x,y)) %>%
   bootstraps(times = 1000) %>% 
   mutate(
     pi_est = map_dbl(
@@ -379,7 +383,7 @@ df_q4 <-
           # Estimate pi (pi_est) using the resampled data;
           # this should be *identical* to the
           # code you wrote for q3
-          summarize(pi_est = 4 * mean(stat)) %>%
+          summarize(pi_est = mean(stat)) %>%
           pull(pi_est)
       }
     )
@@ -400,7 +404,7 @@ df_q4 %>%
 - What is a range of plausible values, based on the sampling
   distribution you’ve generated?
   - The distribution is mostly bell shaped with a center peak around
-    3.16. Most of the samples are between about 3.25 and 3.08.
+    3.16. The values are between about 2.99 and 3.29.
 
 ### **q5** Bootstrap percentile confidence interval
 
@@ -426,7 +430,7 @@ df_q5
     ## # A tibble: 1 × 2
     ##   pi_lo pi_up
     ##   <dbl> <dbl>
-    ## 1  3.03  3.20
+    ## 1  3.06  3.23
 
 ### **q6** CLT confidence interval
 
@@ -442,24 +446,24 @@ in both q5 and q6. If they disagree strongly, that suggests that you’ve
 done something *wrong* in one of the tasks….
 
 ``` r
-df_q6 <- df_q1 %>%
-  mutate(stat = (x^2 + y^2 <= 1)) %>%
-  summarize(
-    p_hat = mean(stat),
-    pi_hat = 4 * p_hat,
-    sd = sd(stat),
-    n = n(),
-    se = sd / sqrt(n),
-    pi_lo = pi_hat - qnorm(0.975) * se,
-    pi_up = pi_hat + qnorm(0.975) * se
-  ) %>%
-  select(pi_lo, pi_up)
+df_q6 <- 
+  df_q1 %>%
+    mutate(stat = stat(x,y)) %>%
+    summarize(
+      pi_hat = mean(stat),
+      sd = sd(stat),
+      n = n(),
+      se = sd / sqrt(n),
+      pi_lo = pi_hat - qnorm(0.975) * se,
+      pi_up = pi_hat + qnorm(0.975) * se
+    ) %>%
+    select(pi_lo, pi_up)
 
 df_q6
 ```
 
     ##      pi_lo    pi_up
-    ## 1 3.091263 3.136429
+    ## 1 3.055427 3.233804
 
 **Observations**:
 
@@ -467,22 +471,23 @@ df_q6
   - Bootstrap CI: Yes!
   - CLT CI: Yes.
 - How closely do your bootstrap CI and CLT CI agree?
-  - I don’t think very closely? The bootstrap interval was 3.067692 to
-    3.252308 and the CLT CI was 3.140957 and 3.1825197. Both contain the
-    actual value for pi, but the CLT CI was a smaller width.
+  - Very glosely. The CLT CI is 3.055427 to 3.233804, and the bootstrap
+    interval is 3.055385 to 3.227692. Both contain the actual value for
+    pi, and are a similar width, with the bootstrap interval being
+    slightly larger.
 - Comment on the width of your CI(s). Would your estimate of $\pi$ be
   good enough for roughly estimating an area (e.g., to buy enough paint
   for an art project)? Would your estimate of $\pi$ be good enough for
   precisely calculating a trajectory (e.g., sending a rocket into
   orbit)?
   - **Good enough as a rough estimate?** I think so. It has a half-width
-    of 0.09, which is small. This means an area estimate would be fairly
-    accurate (so yes for paint!).
+    of about 0.09, which is small. This means an area estimate would be
+    fairly accurate (so yes for paint!).
   - **Good enough as a precise estimate?** Probably not good enough for
     a rocket. If I remember correctly, trajectory calculations typically
-    need at least 5 correct decimal places for accuracy. I didn’t even
-    get close beyond the 3, and the lower interval for the CLT CI almost
-    completely cut off the actual pi value.
+    need at least 5 correct decimal places for accuracy. My estimate is
+    about 3.14, but the intervals run from about 3.06 to 2.23, so I
+    can’t pin it down enough for high accuracy.
 - What would be a *valid* way to make your CI more narrow?
   - I think you could do it by changing the confidence level.
 
