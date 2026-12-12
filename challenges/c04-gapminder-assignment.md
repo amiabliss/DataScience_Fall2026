@@ -292,31 +292,19 @@ variables; think about using different aesthetics or facets.
 ``` r
 ## TASK: Create a visual of gdpPercap vs continent
 gapminder %>%
-  filter(year == year_max) %>%
+  filter(year %in% c(year_max,year_min)) %>%
   ggplot(aes(continent, gdpPercap)) +
   geom_boxplot() +
   geom_point(
     data = . %>% filter(country %in% c("Kuwait", "United States", "Switzerland", "Canada")),
     mapping = aes(color = country),
     size = 2
-  )
+  ) +
+  facet_grid(~year) +
+  scale_y_log10()
 ```
 
 ![](c04-gapminder-assignment_files/figure-gfm/q4-task-1.png)<!-- -->
-
-``` r
-  gapminder %>%
-    filter(year == year_min) %>%
-             ggplot(aes(continent, gdpPercap)) +
-             geom_boxplot() +
-             geom_point(
-               data = . %>% filter(country %in% c("Kuwait", "United States", "Switzerland", "Canada")),
-               mapping = aes(color = country),
-               size = 2
-             )
-```
-
-![](c04-gapminder-assignment_files/figure-gfm/q4-task-2.png)<!-- -->
 
 **Observations**:
 

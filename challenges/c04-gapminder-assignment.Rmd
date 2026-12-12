@@ -24,7 +24,7 @@ Unlike exercises, **challenges will be graded**. The following rubrics define ho
 <!-- ------------------------- -->
 
 | Category | Needs Improvement | Satisfactory |
-|------------------|-----------------------------|-------------------------|
+|------------------------|------------------------|------------------------|
 | Effort | Some task **q**'s left unattempted | All task **q**'s attempted |
 | Observed | Did not document observations, or observations incorrect | Documented correct observations based on analysis |
 | Supported | Some observations not clearly supported by analysis | All observations clearly supported by analysis (table, graph, etc.) |
@@ -161,24 +161,16 @@ gapminder %>%
 ```{r q4-task}
 ## TASK: Create a visual of gdpPercap vs continent
 gapminder %>%
-  filter(year == year_max) %>%
+  filter(year %in% c(year_max,year_min)) %>%
   ggplot(aes(continent, gdpPercap)) +
   geom_boxplot() +
   geom_point(
     data = . %>% filter(country %in% c("Kuwait", "United States", "Switzerland", "Canada")),
     mapping = aes(color = country),
     size = 2
-  )
-  
-  gapminder %>%
-    filter(year == year_min) %>%
-             ggplot(aes(continent, gdpPercap)) +
-             geom_boxplot() +
-             geom_point(
-               data = . %>% filter(country %in% c("Kuwait", "United States", "Switzerland", "Canada")),
-               mapping = aes(color = country),
-               size = 2
-             )
+  ) +
+  facet_grid(~year) +
+  scale_y_log10()
 ```
 
 **Observations**:
