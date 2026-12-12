@@ -1,7 +1,7 @@
 ---
 title: "RMS Titanic"
-author: "(Your name here)"
-date: 2020-
+author: "Amia Georges"
+date: 2026-09-10
 output:
   github_document:
     toc: true
@@ -26,7 +26,7 @@ Unlike exercises, **challenges will be graded**. The following rubrics define ho
 <!-- ------------------------- -->
 
 | Category | Needs Improvement | Satisfactory |
-|------------------|-----------------------------|-------------------------|
+|------------------------|------------------------|------------------------|
 | Effort | Some task **q**'s left unattempted | All task **q**'s attempted |
 | Observed | Did not document observations, or observations incorrect | Documented correct observations based on analysis |
 | Supported | Some observations not clearly supported by analysis | All observations clearly supported by analysis (table, graph, etc.) |
@@ -97,8 +97,8 @@ df_titanic %>%
 
 **Observations**:
 
-- According to the data, in almost all classes more women survived, with the survival rates becoming closer with lower classes
-- A key point here is that this trend is not seen with the crew.
+- According to the data, more female passengers than male passengers survived in each class of passengers, with the counts becoming closer with lower classes
+- A key point here is that this trend is not seen with the crew, where more men than women survived.
 
 Not an observation (?) but the use of n for the y axis means that for crew, we see few women surviving compared to men. There were far fewer women crew members, so there's a bit of a skew here that would not be seen if it was based on proportion or percent chance of survival.
 

@@ -1,7 +1,7 @@
 RMS Titanic
 ================
-(Your name here)
-2020-
+Amia Georges
+2026-09-10
 
 - [Grading Rubric](#grading-rubric)
   - [Individual](#individual)
@@ -169,9 +169,11 @@ df_titanic %>%
 
 **Observations**:
 
-- According to the data, in almost all classes more women survived, with
-  the survival rates becoming closer with lower classes
-- A key point here is that this trend is not seen with the crew.
+- According to the data, more female passengers than male passengers
+  survived in each class of passengers, with the counts becoming closer
+  with lower classes
+- A key point here is that this trend is not seen with the crew, where
+  more men than women survived.
 
 Not an observation (?) but the use of n for the y axis means that for
 crew, we see few women surviving compared to men. There were far fewer
