@@ -1,7 +1,7 @@
 ---
 title: "Regression Case Study: PSAAP II"
-author: "Amia Georges"
-date: 2026-11-19
+author: "(Your name here)"
+date: 2020-
 output:
   github_document:
     toc: true
@@ -22,7 +22,7 @@ Unlike exercises, **challenges will be graded**. The following rubrics define ho
 <!-- ------------------------- -->
 
 | Category | Needs Improvement | Satisfactory |
-|------------------|-----------------------------|-------------------------|
+|------------------------|------------------------|------------------------|
 | Effort | Some task **q**'s left unattempted | All task **q**'s attempted |
 | Observed | Did not document observations, or observations incorrect | Documented correct observations based on analysis |
 | Supported | Some observations not clearly supported by analysis | All observations clearly supported by analysis (table, graph, etc.) |
@@ -76,7 +76,6 @@ df_psaap <- read_csv(filename_psaap)
 ## TODO: Perform your initial checks
 summary(df_psaap)
 glimpse(df_psaap)
-
 ```
 
 **Observations**:
@@ -122,9 +121,12 @@ The primary output of interest is `T_norm = (avg_T - T_f) / T_f`, the normalized
 ##       design your visual to handle the multiple simulations,
 ##       each identified by different values of idx
 df_psaap %>%
-  ggplot(aes(y = T_norm, x = x, color = idx))+
-  geom_point()+
-  facet_wrap(~idx)
+  ggplot(aes(
+    y = T_norm, 
+    x = x, 
+    color = idx, 
+    group = idx))+
+  geom_line()
 ```
 
 ## Modeling
@@ -172,11 +174,11 @@ rsquare(fit_nonphysical, df_validate)
 - Which model is *most accurate*? Which is *least accurate*?
   - fit_cheat (0.6374051) is the most accurate, as it has the r squared value closest to 1. This means that fit_nonphysical (0.001898415) is the least accurate.
 - What *Category* of variable is `avg_T`? Why is it such an effective predictor?
-  - avg_T is an output variable. It's an effective predictor because the target variable T_norm is computed from it.
+  - avg_T is an output variable. It’s an effective predictor because the target variable T_norm is computed from it.
 - Would we have access to `avg_T` if we were trying to predict a *new* value of `T_norm`? Is `avg_T` a valid predictor?
-  - I don't think so. avg_T is an output from the simulation run, so it shouldn't be used to predict something new.
+  - I don’t think so. avg_T is an output from the simulation run, so it shouldn’t be used to predict something new.
 - What *Category* of variable is `idx`? Does it have any physical meaning?
-  - idx is metadata. It's the simulation run. It doesn't have physical meaning based on the r value of almost zero (0.001898415).
+  - idx is metadata. It’s the simulation run. It doesn’t have physical meaning based on the r squared value of almost zero (0.001898415).
 
 ### **q4** Interpret this model
 
@@ -191,7 +193,6 @@ fit_q4 <-
   lm(formula = T_norm ~ . - idx - avg_q - avg_T - rms_T)
 ## TODO: Use some of the functions we learned in e-model01 through e-model03
 fit_q4 %>% tidy()
-
 df_psaap %>%
   summarize(
     sd_x = sd(x),
@@ -204,15 +205,15 @@ df_psaap %>%
 - Which columns are excluded in the model formula above? What categories do these belong to? Why are these important quantities to leave out of the model?
   - It doesnt include avg_q, avg_T, or rms_T (the outputs) or idx (metadata). Leaving them out means the model only uses quantities that are known to make predictions.
 - Which inputs are *statistically significant*, according to the model?
-  - All values with low p values. x, L, W, U_0, d_p, and I_0 have the lowest values.
+  - All values with low p values. x, L, W, U_0, d_p, C_fp, and I_0 have the lowest values.
 - What is the regression coefficient for `x`? What about the regression coefficient for `T_f`?
   - The regression for x is 1.018323. The regression coefficient for T_f is -3.791436e-04.
 - What is the standard deviation of `x` in `df_psaap`? What about the standard deviation of `T_f`?
   - The standard deviation of x is 0.281, and the standard deviation of T_f is 38.9.
 - How do these standard deviations relate to the regression coefficients for `x` and `T_f`?
   - The regression coefficient focuses on the change for each unit of the input. By factoring in the standard deviation, we see that a larger standard deviation means a lower regression coefficient.
-- Note that literally *all* of the inputs above have *some* effect on the output `T_norm`; so they are all "significant" in that sense. What does this tell us about the limitations of statistical significance for interpreting regression coefficients?
-  - Even though all inputs have an effect on the output T_norm and are all "significant", not all are statistically significant to the point where we can see the effect in a big or important way.
+- Note that literally *all* of the inputs above have *some* effect on the output `T_norm`; so they are all “significant” in that sense. What does this tell us about the limitations of statistical significance for interpreting regression coefficients?
+  - Even though all inputs have an effect on the output T_norm and are all “significant”, not all are statistically significant to the point where we can see the effect in a big or important way.
 
 ## Contrasting CI and PI
 
@@ -320,7 +321,7 @@ bind_rows(
 **Observations**:
 
 - Which model tends to be more accurate? How can you tell from this predicted-vs-actual plot?
-  - The q4 model is much more accurate. The predictions follow the same path as the actual values. The x only model has the same prediction interval for most of the T_norm values, so the points don't follow the actual values closely.
+  - The q4 model is much more accurate. The predictions follow the same path as the actual values. The x only model has the same prediction interval for most of the T_norm values, so the points don’t follow the actual values closely.
 - Which model tends to be *more confident* in its predictions? Put differently, which model has *narrower prediction intervals*?
   - q4 is more confident because the length of the prediction bars are much shorter.
 - How many predictors does the `fit_simple` model need in order to make a prediction? What about your model `fit_q4`?
@@ -370,7 +371,6 @@ df_design %>%
     interval = "prediction",
     level = pr_level
   )
-
 df_validate %>%
   add_uncertainties(
     model = fit_q6,
@@ -379,15 +379,17 @@ df_validate %>%
     level = pr_level
   ) %>%
   summarize(coverage = mean(pi_lwr <= T_norm & T_norm <= pi_upr))
+
+rsquare(fit_q6, df_validate)
 ```
 
 **Recommendation**:
 
 - How much do you trust your model? Why?
-  - I trust it a decent bit. My coverage was 93%, so most of the prediction intervals for the T_norm contained the actual value.
-- What kind of interval---confidence or prediction---would you use for this task, and why?
+  - I trust it a decent bit. The r-squared value is 0.68, so it accounts for a good amount of the variation in T_norm.
+- What kind of interval—confidence or prediction—would you use for this task, and why?
   - Prediction interval makes more sense because it is for a single prototype. A confidence interval would make sense if this was an average of multiple runs, but we want to focus on one specific run here.
-- What fraction of validation cases lie within the intervals you predict? (NB. Make sure to calculate your intervals *based on the validation data*; don't just use one single interval!) How does this compare with `pr_level`?
+- What fraction of validation cases lie within the intervals you predict? (NB. Make sure to calculate your intervals *based on the validation data*; don’t just use one single interval!) How does this compare with `pr_level`?
   - My coverage was 0.9333333
 - What interval for `T_norm` would you recommend the design team to plan around?
   - I would recommend they plan based around the lower and upper bounds of the prediction interval (1.45685 to 2.296426)

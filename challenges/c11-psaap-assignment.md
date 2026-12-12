@@ -1,7 +1,7 @@
 Regression Case Study: PSAAP II
 ================
-Amia Georges
-2026-11-19
+(Your name here)
+2020-
 
 - [Grading Rubric](#grading-rubric)
   - [Individual](#individual)
@@ -286,9 +286,12 @@ of fluid, for different experimental settings (e.g. different dimensions
 ##       design your visual to handle the multiple simulations,
 ##       each identified by different values of idx
 df_psaap %>%
-  ggplot(aes(y = T_norm, x = x, color = idx))+
-  geom_point()+
-  facet_wrap(~idx)
+  ggplot(aes(
+    y = T_norm, 
+    x = x, 
+    color = idx, 
+    group = idx))+
+  geom_line()
 ```
 
 ![](c11-psaap-assignment_files/figure-gfm/q2-task-1.png)<!-- -->
@@ -371,7 +374,7 @@ rsquare(fit_nonphysical, df_validate)
 - What *Category* of variable is `idx`? Does it have any physical
   meaning?
   - idx is metadata. It’s the simulation run. It doesn’t have physical
-    meaning based on the r value of almost zero (0.001898415).
+    meaning based on the r squared value of almost zero (0.001898415).
 
 ### **q4** Interpret this model
 
@@ -433,8 +436,8 @@ df_psaap %>%
     (metadata). Leaving them out means the model only uses quantities
     that are known to make predictions.
 - Which inputs are *statistically significant*, according to the model?
-  - All values with low p values. x, L, W, U_0, d_p, and I_0 have the
-    lowest values.
+  - All values with low p values. x, L, W, U_0, d_p, C_fp, and I_0 have
+    the lowest values.
 - What is the regression coefficient for `x`? What about the regression
   coefficient for `T_f`?
   - The regression for x is 1.018323. The regression coefficient for T_f
@@ -707,11 +710,17 @@ df_validate %>%
     ##      <dbl>
     ## 1    0.933
 
+``` r
+rsquare(fit_q6, df_validate)
+```
+
+    ## [1] 0.6759518
+
 **Recommendation**:
 
 - How much do you trust your model? Why?
-  - I trust it a decent bit. My coverage was 93%, so most of the
-    prediction intervals for the T_norm contained the actual value.
+  - I trust it a decent bit. The r-squared value is 0.68, so it accounts
+    for a good amount of the variation in T_norm.
 - What kind of interval—confidence or prediction—would you use for this
   task, and why?
   - Prediction interval makes more sense because it is for a single
