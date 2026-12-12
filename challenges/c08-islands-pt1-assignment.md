@@ -251,7 +251,10 @@ print("Very good!")
   not?
   - No. There are 536 houses (516 occupied) in Helvig, but this dataset
     only focuses on the first 25. That’s less than 5%, and we have no
-    way of knowing how the other 95% work out.
+    way of knowing the makeup of the other 95%. Also, these were
+    selected in order instead of randomly. People in the same house are
+    typically family and share a last name. This, along with larger
+    families, may skew the data and make certain names seem more common.
 
 In the exercises, we talked about the importance of random sampling. In
 the previous challenge, we were able to *simulate* a random sample by
@@ -394,8 +397,10 @@ print("Great work!")
 
 - Which sample—sequential or random—is more *representative* of all
   homes Helvig? Why?
-  - I think random is mroe representatvie because it accounts for people
-    all throughout helvig and not just the first 25
+  - I think random is more representative because it accounts for people
+    all throughout helvig and not just the first 25. Because every house
+    has the same chance of being selected, it makes it less likely that
+    a group of houses skews or overpowers the data.
 
 ### **q6** Find common names: Random sample
 
@@ -572,9 +577,10 @@ df_interval_bootstrap
   using the sequential sample (`df_sample_seq`) that would be
   representative of all of Helvig? Why or why not?
   - No.
-  - The bootstrap is directly tied to randomness becasue it is based on
-    sample variability. The sequential count already has bias because it
-    clusters on the first few houses. THis will only increase that bias.
+  - The bootstrap is based on sample variability, so it is based on what
+    is in the data we already have. The sequential count already has
+    bias because it clusters on the first few houses. The bootstrap is
+    based on that dataset with that bias, so it can’t correct it.
 
 ### **q9** Discover possible measurements
 
