@@ -237,6 +237,47 @@ summary(df_stang_long)
     ##  3rd Qu.:0.08100   Max.nchar: 7   3rd Qu.:90   3rd Qu.:10500   3rd Qu.:0.3277  
     ##  Max.   :0.08100                  Max.   :90   Max.   :10700   Max.   :0.3310
 
+``` r
+df_stang_long %>%
+  pull(thick) %>%
+  unique
+```
+
+    ## [1] 0.022 0.032 0.064 0.081
+
+``` r
+df_stang_long %>%
+  pull(alloy) %>%
+  unique
+```
+
+    ## [1] "al_24st"
+
+``` r
+df_stang_long %>%
+  pull(angle) %>%
+  unique
+```
+
+    ## [1]  0 45 90
+
+``` r
+df_stang_long %>%
+  pull(E) %>%
+  unique
+```
+
+    ## [1] 10600 10700 10500 10400 10300 10000  9900 10100
+
+``` r
+df_stang_long %>%
+  pull(nu) %>%
+  unique
+```
+
+    ##  [1] 0.321 0.329 0.310 0.323 0.331 0.318 0.322 0.319 0.326 0.330 0.327 0.328
+    ## [13] 0.320 0.315 0.314 0.312 0.316 0.311
+
 **Observations**:
 
 - Is there “one true value” for the material properties of Aluminum?
@@ -279,7 +320,8 @@ df_stang_long %>%
 - Based on this, the anisotropy in this specific alloy is negligible or
   very minimal.
 - E does have a pattern related to plate thickness, with 0.081 being the
-  lowest at each angle and the highest at 0.064.
+  lowest at each angle. The highest values are the 0.022 plates at 45
+  and 90 degrees and the 0.064 plate at 0 degrees.
 - This could mean that a processing differences between different
   thicknesses has a larger impact on E, but there is not enough data to
   be sure.
