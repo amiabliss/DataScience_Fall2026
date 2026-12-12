@@ -157,13 +157,21 @@ is Gram positive or negative.
 
 ``` r
 # WRITE YOUR CODE HERE
-df_long <- df_antibiotics %>% 
-  pivot_longer( cols = c(penicillin, streptomycin, neomycin) ) 
-
-ggplot(df_long, aes(x = value, y = bacteria, color = gram)) + 
+df_long <- 
+  df_antibiotics %>% 
+  pivot_longer( 
+    cols = c(penicillin, streptomycin, neomycin) ) %>%
+  mutate(bacteria = fct_reorder(bacteria, value))
+  ggplot(df_long, aes(x = value, y = bacteria, color = gram)) + 
   geom_point() + 
   facet_wrap(~name) + 
-  scale_x_log10()
+  scale_x_log10() +
+  labs (
+    title = "What antibiotics work against each bacteria",
+    x = "MIC",
+    y = "Bacteria",
+    color = "Gram Stain"
+  )
 ```
 
 ![](c05-antibiotics-assignment_files/figure-gfm/q1.1-1.png)<!-- -->
@@ -180,10 +188,18 @@ your other visuals.
 
 ``` r
 # WRITE YOUR CODE HERE
-ggplot(df_long, aes(x = value, y = bacteria, fill = name)) + 
-  geom_col() + 
+df_long %>%
+  mutate(bacteria = fct_reorder(bacteria, value)) %>%
+ggplot(aes(x = value, y = bacteria, fill = name)) + 
+  geom_col(position = "dodge") + 
   facet_wrap(~gram) + 
-  scale_x_log10() 
+  scale_x_log10() +
+  labs (
+    title = "What antibiotics work against each bacteria",
+    x = "MIC",
+    y = "Bacteria",
+    fill = "Antibiotic"
+  )
 ```
 
 ![](c05-antibiotics-assignment_files/figure-gfm/q1.2-1.png)<!-- -->
@@ -199,9 +215,17 @@ your other visuals.
 
 ``` r
 # WRITE YOUR CODE HERE
-ggplot(df_antibiotics, aes(x = penicillin, y = bacteria, color = gram)) +
+df_antibiotics %>%
+  mutate(bacteria = fct_reorder(bacteria, penicillin)) %>%
+ggplot(aes(x = penicillin, y = bacteria, color = gram)) +
   geom_point() +
-  scale_x_log10() 
+  scale_x_log10() +
+  labs (
+    title = "What bacteria is penecillin effective against",
+    x = "Penicillin MIC",
+    y = "Bacteria",
+    color = "Gram Stain"
+  )
 ```
 
 ![](c05-antibiotics-assignment_files/figure-gfm/q1.3-1.png)<!-- -->
@@ -217,11 +241,17 @@ your other visuals.
 
 ``` r
 # WRITE YOUR CODE HERE
-ggplot(df_antibiotics, aes(x = penicillin, y = neomycin, color = bacteria)) + 
+  ggplot(df_antibiotics, aes(x = penicillin, y = neomycin, color = bacteria, shape = bacteria)) + 
   geom_point() + 
+  scale_shape_manual(values = c(0, 1, 2, 3, 4, 5, 6, 7, 8, "?", "!", "@", "#", "$", "%", "~")) +
   facet_wrap(~gram) + 
   scale_x_log10() + 
-  scale_y_log10()
+  scale_y_log10() +
+    labs(
+      title ="How do bacteria react to penicillin and neomycin",
+      x = "Penicillin MIC",
+      y = "Neomycin MIC"
+    )
 ```
 
 ![](c05-antibiotics-assignment_files/figure-gfm/q1.4-1.png)<!-- -->
@@ -241,8 +271,14 @@ df_antibiotics %>%
   mutate( effectiveAntibiotics = (penicillin <= 0.1) + 
             (streptomycin <= 0.1) + 
             (neomycin <= 0.1) ) %>% 
+  mutate(bacteria = fct_reorder(bacteria, effectiveAntibiotics)) %>%
   ggplot(aes(x = effectiveAntibiotics, y = bacteria, color = gram)) +
-  geom_point()
+  geom_point() +
+  labs(
+    title ="How many antibiotics are effective against each bacteria?",
+    x = "Number of antibiotics with MIC <= 0.1",
+    y = "Bacteria"
+  )
 ```
 
 ![](c05-antibiotics-assignment_files/figure-gfm/q1.5-1.png)<!-- -->
