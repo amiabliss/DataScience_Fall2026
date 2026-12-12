@@ -1,7 +1,7 @@
 Regression Case Study: PSAAP II
 ================
-(Your name here)
-2020-
+Amia Georges
+2026-11-19
 
 - [Grading Rubric](#grading-rubric)
   - [Individual](#individual)
