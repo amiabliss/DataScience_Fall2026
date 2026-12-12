@@ -514,17 +514,17 @@ include in your summaries,* and justify why!
 df_normalized %>%
   filter(date == max(date), !is.na(population)) %>%
   summarize(
-    mean_cases  = mean(cases_per100k),
-    sd_cases    = sd(cases_per100k),
-    mean_deaths = mean(deaths_per100k),
-    sd_deaths   = sd(deaths_per100k)
+    mean_cases  = mean(cases_per100k, na.rm = TRUE),
+    sd_cases    = sd(cases_per100k, na.rm = TRUE),
+    mean_deaths = mean(deaths_per100k, na.rm = TRUE),
+    sd_deaths   = sd(deaths_per100k, na.rm = TRUE)
   )
 ```
 
     ## # A tibble: 1 × 4
     ##   mean_cases sd_cases mean_deaths sd_deaths
     ##        <dbl>    <dbl>       <dbl>     <dbl>
-    ## 1     24774.    6233.          NA        NA
+    ## 1     24774.    6233.        375.      160.
 
 - Which rows did you pick?
   - I decided to pick from the very last date in the dataset.
